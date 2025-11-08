@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling>=1.21.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdf2kg"
+version = "0.1.0"
+description = "Extract knowledge graph triplets from PDFs using Ollama and load into Neo4j."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "If" }
+]
+dependencies = [
+  "PyMuPDF",
+  "ollama",
+  "neo4j>=5,<6"
+]
+
+[project.scripts]
+pdf2kg-extract = "extraction.pdf_knowledge_extractor:main"
+
+[tool.hatch.build.targets.wheel]
+# Include the 'extraction' package directory in the wheel so imports work when installed
+packages = ["extraction"]
+
